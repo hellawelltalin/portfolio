@@ -791,71 +791,7 @@ section {
     opacity: 1;
 }
 
-/* VIDEO SECTION - BIG VERSION */
-#video {
-    background: var(--bg-primary);
-    padding: 100px 5%;
-}
-
-.video-container {
-    width: 100%;
-    max-width: 1400px; /* MUCH bigger */
-    margin: 0 auto;
-    text-align: center;
-}
-
-.video-container h2 {
-    font-size: 2.5rem;
-    margin-bottom: 2.5rem;
-    color: var(--text-primary);
-    font-weight: 700;
-}
-
-/* Big cinematic video */
-.video-wrapper {
-    position: relative;
-    width: 100%;
-    padding-top: 56.25%; /* 16:9 */
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: var(--shadow-lg);
-}
-
-.video-wrapper iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-}
-
-/* SOFTWARE SECTION */
-#software {
-    background: var(--bg-secondary);
-    padding: 100px 5%;
-}
-
-.software-container {
-    max-width: 600px;
-    width: 100%;
-    margin: 0 auto;
-    text-align: center;
-}
-
-.software-container h2 {
-    font-size: 2.5rem;
-    color: var(--text-primary);
-    font-weight: 700;
-    letter-spacing: -1px;
-    margin-bottom: 10px;
-}
-
-.software-subtitle {
-    color: var(--text-tertiary);
-    margin-bottom: 30px;
-    font-size: 0.95em;
-}
-
+/* SOFTWARE SECTION (card styles, reused for the Gumroad link in Engineering mode) */
 .software-card {
     display: flex;
     align-items: center;
@@ -873,15 +809,6 @@ section {
     transform: translateY(-3px);
     box-shadow: var(--shadow-md);
     border-color: var(--accent-primary);
-}
-
-.software-thumb {
-    width: 60px;
-    height: 60px;
-    border-radius: 8px;
-    object-fit: cover;
-    margin-right: 16px;
-    flex-shrink: 0;
 }
 
 .software-content {
@@ -910,4 +837,159 @@ section {
 .software-card:hover .arrow {
     transform: translateX(5px);
     color: var(--accent-primary);
+}
+
+
+
+/* ==========================================================
+   ADDITIONS - everything below is new, nothing above changed
+   ========================================================== */
+
+/* Music / Engineering switch.
+   Anything tagged data-only="music" or data-only="engineering"
+   is hidden when the site is in the other mode. */
+html[data-mode="music"] [data-only="engineering"],
+html[data-mode="engineering"] [data-only="music"] {
+    display: none !important;
+}
+
+/* Lets the hidden attribute win over display rules (e.g. on buttons) */
+[hidden] {
+    display: none !important;
+}
+
+.mode-toggle {
+    display: flex;
+    margin-left: 2rem;
+    border: 1px solid var(--border-color);
+    border-radius: 50px;
+    overflow: hidden;
+    background: var(--bg-card);
+}
+
+.mode-toggle button {
+    padding: 0.4rem 1.1rem;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.mode-toggle button[aria-pressed="true"] {
+    background: var(--accent-dark);
+    color: #FFFFFF;
+}
+
+@media (max-width: 768px) {
+    /* Logo, switch, then the hamburger on the right */
+    .mode-toggle {
+        margin: 0 1rem 0 auto;
+    }
+
+    .hamburger {
+        order: 3;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 1.15rem;
+    }
+
+    .mode-toggle button {
+        padding: 0.35rem 0.7rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* Projects: the music and mixes & masters blocks share one section */
+.project-block {
+    margin-bottom: 5rem;
+}
+
+.project-block:last-child {
+    margin-bottom: 0;
+}
+
+.project-block .projects-grid {
+    margin-bottom: 2rem;
+}
+
+/* Release cards */
+.project-card h3 a {
+    color: inherit;
+}
+
+.project-card iframe {
+    display: block;
+    width: 100%;
+    height: 120px;
+    border: 0;
+    border-radius: 8px;
+    margin-top: 1rem;
+}
+
+.project-tech a {
+    align-self: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Play / Load more / Show less buttons reuse .cta-button */
+button.cta-button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.cta-button.play {
+    padding: 0.6rem 1.4rem;
+    font-size: 0.8rem;
+}
+
+.cta-button.secondary {
+    background: transparent;
+    color: var(--text-primary);
+    border: 2px solid var(--accent-dark);
+    box-shadow: none;
+}
+
+.cta-button.secondary:hover {
+    color: #FFFFFF;
+}
+
+.load-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* Engineering mode */
+.project-block .software-card {
+    margin-bottom: 2rem;
+}
+
+/* Links list inside the contact card */
+.contact__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.5rem;
+    margin-bottom: 2rem;
+    list-style: none;
+}
+
+.contact__links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.contact__links a:hover {
+    color: var(--text-primary);
 }

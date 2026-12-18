@@ -1,48 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-mode="music">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Talin Hellawell - Portfolio</title>
+    <script>try{var m=location.hash.slice(1)||localStorage.getItem('cc-mode');if(m==='engineering')document.documentElement.dataset.mode=m}catch(e){}</script>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <nav>
-        <div class="logo">Talin Hellawell</div>
-        <button class="hamburger" aria-label="Toggle menu">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-        <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
-          <li><a href="#clients">Clients</a></li> 
-            <li><a href="#pressKit">Press Photos</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+    <div class="logo">Talin Hellawell</div>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li data-only="music"><a href="#clients">Clients</a></li>
+        <li><a href="#pressKit">Press Photos</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="mode-toggle" role="group" aria-label="Site mode">
+        <button data-mode="music" aria-pressed="true">Music</button>
+        <button data-mode="engineering" aria-pressed="false">Engineering</button>
+    </div>
+</nav>
 
 
-
-  <section id="home">
+<section id="home">
     <canvas id="waveform-bg"></canvas>
     <div class="hero-content">
         <h1>Hi, I'm Talin Hellawell</h1>
-        <p>Producer | Mixing & Mastering | DJ</p>
+        <p data-only="music">Producer | Mixing &amp; Mastering | DJ</p>
+        <p data-only="engineering">Audio Software | Hardware | Programming</p>
         <a href="#projects" class="cta-button">View My Work</a>
     </div>
 </section>
 
 
- <section id="about">
-        <div class="about-content">
-            <div class="about-image">
-                <img src="portfolio images\IMG_2409.jpeg" alt="">
-            </div>
-            <div class="about-text">
-                <h2>About Me</h2>
+<section id="about">
+    <div class="about-content">
+        <div class="about-image">
+            <img src="portfolio images/IMG_2409.jpeg" alt="">
+        </div>
+        <div class="about-text">
+            <h2>About Me</h2>
+
+            <div data-only="music">
                 <p>I go by the artist name CamdenTown, im an independent music producer and DJ focused on electronic music production. All my music is produced end to end, from first chord progression to final master.</p>
                 <p>I am also deeply interested in the technical side of audio, live set ups and building audio equipment such as midi controllers and DIY systems</p>
                 <div class="skills">
@@ -53,286 +60,148 @@
                     <span class="skill-tag">Programming</span>
                 </div>
             </div>
+
+            <div data-only="engineering">
+                <p>I am deeply interested in the technical side of audio, hardware, programing, live set ups and building audio equipment such as midi controllers and DIY systems.</p>
+                <p>I also write the code behind it, including audio software and plugins that I've developed myself.</p>
+                <div class="skills">
+                    <span class="skill-tag">Programming</span>
+                    <span class="skill-tag">Audio software and plugins</span>
+                    <span class="skill-tag">MIDI controllers</span>
+                    <span class="skill-tag">DIY audio hardware</span>
+                    <span class="skill-tag">Live set ups</span>
+                </div>
+            </div>
         </div>
-    </section>
-
-    
-
-    <section id="projects">
-        <div class="projects-container">
-            <h2>My Projects</h2>
-
-            
-            <div class="projects-grid">
-
-              <div class="project-card">
-                    <div class="project-tech"><iframe style="border: 0; width: 350px; height: 442px;" src="https://bandcamp.com/EmbeddedPlayer/track=2819491810/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/transparent=true/" seamless><a href="https://camdentown.bandcamp.com/track/we-are-all-creators">We are all creators by CamdenTown</a></iframe></div>
-                                            <p>Artist: Camdentown
-                    Written by: Talin Hellawell (Camdentown)
-                    Produced, Mixed & Mastered by: Camdentown</p>
-                                    </div>
-
-                 <div class="project-card">
-                    <div class="project-tech">
-                 <iframe style="border: 0; width: 350px; height: 442px;" src="https://bandcamp.com/EmbeddedPlayer/track=3643107906/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/transparent=true/" seamless><a href="https://camdentown.bandcamp.com/track/tough-time-never-lasts">Tough time never lasts by CamdenTown</a></iframe>
-                    
-                    </div>
-                                            <p>Artist: Camdentown
-                    Written by: Talin Hellawell (Camdentown)
-                    Produced, Mixed & Mastered by: Camdentown</p>
-                                    </div>
-
-                  <div class="project-card">
-                    <div class="project-tech">
-                    <iframe style="border: 0; width: 350px; height: 442px;" src="https://bandcamp.com/EmbeddedPlayer/track=1855511637/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/transparent=true/" seamless><a href="https://camdentown.bandcamp.com/track/coffee-shop-disco">Coffee shop disco by CamdenTown</a></iframe>
-                    
-                    </div>
-                                            <p>Artist: Camdentown
-                    Written by: Talin Hellawell (Camdentown)
-                    Produced, Mixed & Mastered by: Camdentown</p>
-                                    </div>
-
-           <div class="project-card">
-                    <div class="project-tech">
-                  <iframe style="border: 0; width: 350px; height: 442px;" src="https://bandcamp.com/EmbeddedPlayer/track=1521720242/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/transparent=true/" seamless><a href="https://camdentown.bandcamp.com/track/human-expression">Human Expression by CamdenTown</a></iframe>
-                    
-                    </div>
-                                            <p>Artist: Camdentown
-                    Written by: Talin Hellawell (Camdentown)
-                    Produced, Mixed & Mastered by: Camdentown</p>
-                                    </div>
+    </div>
+</section>
 
 
-                <div class="project-card">
-                    <div class="project-tech">
-                     <iframe style="border: 0; width: 350px; height: 442px;" src="https://bandcamp.com/EmbeddedPlayer/track=2484135511/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/transparent=true/" seamless><a href="https://camdentown.bandcamp.com/track/bring-the-bass">Bring the Bass by CamdenTown</a></iframe>
-                    </div>
-                                            <p>Artist: Camdentown
-                    Written by: Talin Hellawell (Camdentown)
-                    Produced, Mixed & Mastered by: Camdentown</p>
-                                    </div>
+<!-- Everything in this section swaps when you switch between Music and Engineering -->
+<section id="projects">
+    <div class="projects-container">
 
+        <div data-only="music">
 
-                <div class="project-card">
-                    <div class="project-tech">  
-                      <iframe style="border: 0; width: 350px; height: 442px;" src="https://bandcamp.com/EmbeddedPlayer/track=1313187647/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/transparent=true/" seamless><a href="https://camdentown.bandcamp.com/track/kill-bill-camdentown-remix">Kill Bill - CamdenTown Remix by CamdenTown</a></iframe>
-                    </div>
-                          <p>Artist: Camdentown
-                Written by: Talin Hellawell (Camdentown) 
-                Produced, Mixed & Mastered by: Camdentown</p>
+            <div class="project-block">
+                <h2>My Music</h2>
+                <div id="releases" class="projects-grid"></div>
+                <div class="load-buttons">
+                    <button class="cta-button more" data-for="releases" hidden>Load more</button>
+                    <button class="cta-button secondary less" data-for="releases" hidden>Show less</button>
                 </div>
+            </div>
 
-                <div class="project-card">
-                    <div class="project-tech">
-                      <iframe style="border: 0; width: 350px; height: 442px;" src="https://bandcamp.com/EmbeddedPlayer/track=1680059453/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/transparent=true/" seamless><a href="https://camdentown.bandcamp.com/track/zaba-zaba-camdentown">Zaba Zaba - CamdenTown by CamdenTown</a></iframe>
-                    </div>
-                                            <p>Artist: Camdentown
-                    Written by: Talin Hellawell (Camdentown)
-                    Produced, Mixed & Mastered by: Camdentown</p>
-                                    </div>
+            <div class="project-block" id="clients">
+                <div class="client-container">
+                    <h2>Mixes &amp; Masters</h2>
+                    <div class="client-grid">
 
+          <article class="client-card">
+            <iframe width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" loading="lazy" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2409285684%3Fsecret_token%3Ds-dHbHjxkZMYO&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe>
+            <div class="client-info">
+              <h3 class="client-track">Everything</h3>
+              <p class="client-artist">Lennon Rievera</p>
+              <dl class="credits">
+                <dt>Artist</dt><dd>Lennon Rievera</dd>
+                <dt>Producer</dt><dd>Lennon Rievera</dd>
+                <dt>Mixed by</dt><dd>Talin Hellawell</dd>
+                <dt>Mastered by</dt><dd>Talin Hellawell</dd>
+              </dl>
+            </div>
+          </article>
 
-                <div class="project-card">
-                    <div class="project-tech">
-                        <iframe style="border: 0; width: 350px; height: 470px;" src="https://bandcamp.com/EmbeddedPlayer/album=1020316203/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/transparent=true/" seamless><a href="https://camdentown.bandcamp.com/album/a-way-out-ep">A way out - EP by CamdenTown</a></iframe>
-                                                <p>Artist: Camdentown
-                    Written by: Talin Hellawell (Camdentown)
-                    Produced, Mixed & Mastered by: Camdentown</p>
-                                        </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-tech">
-                        <iframe style="border: 0; width: 350px; height: 442px;" src="https://bandcamp.com/EmbeddedPlayer/track=2415812838/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/transparent=true/" seamless><a href="https://camdentown.bandcamp.com/track/camdentown-ukg-mixtape">CamdenTown UKG Mixtape by CamdenTown</a></iframe>
+          <article class="client-card">
+            <iframe width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" loading="lazy" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2415560739%3Fsecret_token%3Ds-sTLHQSyt12o&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe>
+            <div class="client-info">
+              <h3 class="client-track">Before the morning</h3>
+              <p class="client-artist">Meir Taitz</p>
+              <dl class="credits">
+                <dt>Artist</dt><dd>Meir Taitz</dd>
+                <dt>Producer</dt><dd>Meir Taitz</dd>
+                <dt>Mixed by</dt><dd>Talin Hellawell</dd>
+                <dt>Mastered by</dt><dd>Talin Hellawell</dd>
+              </dl>
+            </div>
+          </article>
 
                     </div>
                 </div>
             </div>
 
-
-<section id="clients">
-  <div class="client-container">
-    <h2>Mixes & Masters</h2>
-
-    <div class="client-grid">
-
-      <article class="client-card">
-      <iframe width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2409285684%3Fsecret_token%3Ds-dHbHjxkZMYO&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe><div style="font-size: 10px; color: #cccccc;line-break: anywhere;word-break: normal;overflow: hidden;white-space: nowrap;text-overflow: ellipsis; font-family: Interstate,Lucida Grande,Lucida Sans Unicode,Lucida Sans,Garuda,Verdana,Tahoma,sans-serif;font-weight: 100;"><a href="https://soundcloud.com/camden_town" title="CamdenTown" target="_blank" style="color: #cccccc; text-decoration: none;">CamdenTown</a> · <a href="https://soundcloud.com/camden_town/everything" title="Everything" target="_blank" style="color: #cccccc; text-decoration: none;">Everything</a></div>
-        <div class="client-info">
-          <h3 class="client-track">Everything</h3>
-          <p class="client-artist">Lennon Rievera</p>
-          <dl class="credits">      
-            <dt>Artist</dt><dd>Lennon Rievera</dd>
-            <dt>Producer</dt><dd>Lennon Rievera</dd>
-            <dt>Mixed by</dt><dd>Talin Hellawell</dd>
-            <dt>Mastered by</dt><dd>Talin Hellawell</dd>
-          </dl>
         </div>
-      </article>
 
-        <article class="client-card">
-     <iframe width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2415560739%3Fsecret_token%3Ds-sTLHQSyt12o&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe><div style="font-size: 10px; color: #cccccc;line-break: anywhere;word-break: normal;overflow: hidden;white-space: nowrap;text-overflow: ellipsis; font-family: Interstate,Lucida Grande,Lucida Sans Unicode,Lucida Sans,Garuda,Verdana,Tahoma,sans-serif;font-weight: 100;"><a href="https://soundcloud.com/camden_town" title="CamdenTown" target="_blank" style="color: #cccccc; text-decoration: none;">CamdenTown</a> · <a href="https://soundcloud.com/camden_town/meir-taitz-before-the-morning/s-sTLHQSyt12o" title="Meir Taitz - Before the morning" target="_blank" style="color: #cccccc; text-decoration: none;">Meir Taitz - Before the morning</a></div>
-        <div class="client-info">
-          <h3 class="client-track">Before the morning</h3>
-          <p class="client-artist">Meir Taitz</p>
-          <dl class="credits">      
-            <dt>Artist</dt><dd>Meir Taitz</dd>
-            <dt>Producer</dt><dd>Meir Taitz</dd>
-            <dt>Mixed by</dt><dd>Talin Hellawell</dd>
-            <dt>Mastered by</dt><dd>Talin Hellawell</dd>
-          </dl>
+        <div data-only="engineering">
+
+            <div class="project-block">
+                <h2>Engineering Projects</h2>
+
+                <a href="https://camdentown.gumroad.com/" target="_blank" rel="noopener" class="software-card">
+                    <div class="software-content">
+                        <div class="software-title">Audio Coding Projects</div>
+                        <div class="software-description">Check out my audio software and plugins I've developed</div>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+
+                <div id="repos" class="projects-grid"></div>
+                <div class="load-buttons">
+                    <button class="cta-button more" data-for="repos" hidden>Load more</button>
+                    <button class="cta-button secondary less" data-for="repos" hidden>Show less</button>
+                </div>
+            </div>
+
         </div>
-      </article>
-
-       
-
-
-     
 
     </div>
-  </div>
 </section>
 
 
-
-            <div class="links-container">
-        <h1>Camden Town</h1>
-        <p class="subtitle">Find me on these platforms</p>
-        
-        <div class="links">
-            <a href="https://www.instagram.com/camdentownnn/" target="_blank" class="link-item">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                </svg>
-                <div class="link-content">
-                    <div class="link-title">Instagram</div>
-                    <div class="link-description">@camdentownnn</div>
-                </div>
-                <span class="arrow">→</span>
-            </a>
-
-            <a href="https://soundcloud.com/camden_town" target="_blank" class="link-item">
-                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M1.175 12.225c-.051 0-.094.046-.101.1l-.233 2.154.233 2.105c.007.058.05.098.101.098.05 0 .09-.04.099-.098l.255-2.105-.27-2.154c0-.057-.045-.1-.09-.1m-.899.828c-.06 0-.091.037-.104.094L0 14.479l.165 1.308c0 .055.045.094.09.094s.089-.039.104-.094l.21-1.308-.21-1.332c0-.057-.05-.094-.09-.094m1.83-1.229c-.061 0-.12.045-.12.104l-.21 2.563.225 2.458c0 .06.045.12.117.12.06 0 .117-.045.117-.12l.254-2.474-.254-2.548c-.007-.06-.064-.12-.135-.12m.985-.994c-.075 0-.135.06-.135.135l-.193 3.548.192 3.377c0 .074.06.135.135.135.074 0 .134-.06.134-.135l.225-3.377-.225-3.548c0-.075-.06-.135-.134-.135m.809-.54c-.08 0-.15.06-.15.136l-.172 4.088.172 3.964c0 .075.07.135.15.135.074 0 .142-.06.142-.135l.195-3.964-.196-4.088c0-.075-.067-.135-.142-.135m.84-.419c-.09 0-.158.068-.158.158l-.147 4.51.147 4.349c0 .074.067.142.158.142.074 0 .15-.068.15-.142l.172-4.349-.172-4.51c0-.09-.076-.158-.15-.158m.83-.456c-.097 0-.165.075-.165.165l-.142 4.964.142 4.65c0 .075.068.158.165.158.09 0 .165-.068.165-.158l.165-4.65-.165-4.964c0-.09-.075-.165-.165-.165m.87-.185c-.097 0-.172.075-.172.172l-.127 5.157.127 5.053c0 .09.075.172.172.172.09 0 .165-.082.165-.172l.142-5.053-.142-5.157c0-.097-.075-.172-.165-.172m.87-.09c-.104 0-.18.075-.18.18l-.104 5.246.104 5.246c0 .09.076.165.18.165.098 0 .173-.075.173-.165l.127-5.246-.127-5.246c0-.105-.075-.18-.173-.18m.87-.045c-.105 0-.18.075-.18.18l-.09 5.292.09 5.291c0 .097.075.173.18.173.09 0 .172-.076.172-.173l.105-5.291-.105-5.292c0-.105-.082-.18-.172-.18m.87.015c-.112 0-.195.082-.195.195l-.075 5.276.075 5.276c0 .105.083.195.195.195.097 0 .18-.09.18-.195l.09-5.276-.09-5.276c0-.113-.083-.195-.18-.195m.87.045c-.12 0-.21.09-.21.21l-.06 5.231.06 5.231c0 .112.09.195.21.195.105 0 .195-.083.195-.195l.075-5.231-.075-5.231c0-.12-.09-.21-.195-.21m.87.075c-.127 0-.225.097-.225.225l-.045 5.156.045 5.156c0 .12.098.225.225.225.12 0 .21-.105.21-.225l.06-5.156-.06-5.156c0-.128-.09-.225-.21-.225m.87.105c-.135 0-.24.105-.24.24l-.03 5.051.03 5.051c0 .127.105.24.24.24.127 0 .232-.113.232-.24l.045-5.051-.045-5.051c0-.135-.105-.24-.232-.24"></path>
-                </svg>
-                <div class="link-content">
-                    <div class="link-title">SoundCloud</div>
-                    <div class="link-description">Listen to my tracks</div>
-                </div>
-                <span class="arrow">→</span>
-            </a>
-
-            <a href="https://www.youtube.com/@CamdenTownnnn/videos" target="_blank" class="link-item">
-                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path>
-                </svg>
-                <div class="link-content">
-                    <div class="link-title">YouTube</div>
-                    <div class="link-description">Watch my videos</div>
-                </div>
-                <span class="arrow">→</span>
-            </a>
-
-            <a href="https://camdentown.bandcamp.com/" target="_blank" class="link-item">
-                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M0 18.75l7.437-13.5H24l-7.438 13.5H0z"></path>
-                </svg>
-                <div class="link-content">
-                    <div class="link-title">Bandcamp</div>
-                    <div class="link-description">Support my music</div>
-                </div>
-                <span class="arrow">→</span>
-            </a>
-            
-            
-             <a href="https://github.com/hellawelltalin/" target="_blank" class="link-item">
-                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0L19.2 12l-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"></path>
-            </svg>
-                <div class="link-content">
-                    <div class="link-title">Github coding projects</div>
-                    <div class="link-description">Check out my programming projects</div>
-                </div>
-                <span class="arrow">→</span>
-            </a>
-
-
-             <a href="https://camdentown.gumroad.com/" target="_blank" class="link-item">
-                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0L19.2 12l-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"></path>
-            </svg>
-                <div class="link-content">
-                    <div class="link-title">Audio Coding Projects</div>
-                    <div class="link-description">Check out my audio software and plugins i've developed</div>
-                </div>
-                <span class="arrow">→</span>
-            </a>
-
-
-            <a href="https://www.airgigs.com/user/talinhellawell" target="_blank" class="link-item">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="M12 16v-4M12 8h.01"></path>
-                </svg>
-                <div class="link-content">
-                    <div class="link-title">AirGigs</div>
-                    <div class="link-description">Hire me for session work</div>
-                </div>
-                <span class="arrow">→</span>
-            </a>
-        </div>
-    </div>
-        </div>
-    </section>
-
-
-
-    <!--Press kit gallery-->
-
+<!--Press kit gallery-->
 <section id="pressKit">
   <div class="press-container">
-    <h2>Press Photos</h2>
-    
+    <h2>Photos</h2>
+
     <div class="press-grid">
-      
-      <a href="portfolio images\IMG_3829.jpeg" download class="press-item">
-        <img src="portfolio images\IMG_3829.jpeg" alt="Press photo 1">
+
+      <a href="portfolio images/IMG_3829.jpeg" download class="press-item">
+        <img src="portfolio images/IMG_3829.jpeg" alt="Press photo 1">
       </a>
 
-      <a href="portfolio images\TMP-2478.jpg" download class="press-item">
-        <img src="portfolio images\TMP-2478.jpg" alt="Press photo 2">
+      <a href="portfolio images/TMP-2478.jpg" download class="press-item">
+        <img src="portfolio images/TMP-2478.jpg" alt="Press photo 2">
       </a>
 
       <a href="portfolio images/TMP-2489.jpg" download class="press-item">
         <img src="portfolio images/TMP-2489.jpg" alt="Press photo 3">
       </a>
 
-      <a href="portfolio images\IMG_0020.jpeg" download class="press-item">
-        <img src="portfolio images\IMG_0020.jpeg" alt="Press photo 4">
+      <a href="portfolio images/IMG_0020.jpeg" download class="press-item">
+        <img src="portfolio images/IMG_0020.jpeg" alt="Press photo 4">
       </a>
 
-      <a href="portfolio images\IMG_0278.jpeg" download class="press-item">
-        <img src="portfolio images\IMG_0278.jpeg" alt="Press photo 5">
+      <a href="portfolio images/IMG_0278.jpeg" download class="press-item">
+        <img src="portfolio images/IMG_0278.jpeg" alt="Press photo 5">
       </a>
 
-      <a href="portfolio images\IMG_0290.jpeg" download class="press-item">
-        <img src="portfolio images\IMG_0290.jpeg" alt="Press photo 6">
+      <a href="portfolio images/IMG_0290.jpeg" download class="press-item">
+        <img src="portfolio images/IMG_0290.jpeg" alt="Press photo 6">
       </a>
 
-       <a href="portfolio images\IMG_0306.jpeg" download class="press-item">
-        <img src="portfolio images\IMG_0306.jpeg" alt="Press photo 7">
+      <a href="portfolio images/IMG_0306.jpeg" download class="press-item">
+        <img src="portfolio images/IMG_0306.jpeg" alt="Press photo 7">
       </a>
 
-       <a href="portfolio images\IMG_0019.jpeg" download class="press-item">
-        <img src="portfolio images\IMG_0019.jpeg" alt="Press photo 8">
+      <a href="portfolio images/IMG_0019.jpeg" download class="press-item">
+        <img src="portfolio images/IMG_0019.jpeg" alt="Press photo 8">
       </a>
+
     </div>
   </div>
 </section>
 
 
-  <section id="contact">
+<section id="contact">
   <div class="contact__wrapper">
     <a href="mailto:hellawelltalin@gmail.com" class="contact__button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -341,31 +210,26 @@
       </svg>
       Get In Touch
     </a>
-    
-    <p class="contact__email">hellawelltalin@gmail.com</p>
-    <p class="contact__management">Available for session work and collaborations</p>
-    
-    <div class="contact__icons">
-      <a href="https://www.instagram.com/camdentownnn/" target="_blank" class="contact__icon" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-        </svg>
-      </a>
-      
-      <a href="https://www.airgigs.com/user/talinhellawell" target="_blank" class="contact__icon" aria-label="AirGigs">
-  <svg viewBox="0 0 24 24" fill="currentColor">
-    <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
-  </svg>
-</a>
-    
 
-    </div>
-    
+    <p class="contact__email">hellawelltalin@gmail.com</p>
+    <p class="contact__management" data-only="music">Available for session work and collaborations</p>
+    <p class="contact__management" data-only="engineering">Available for audio software, hardware and collaboration projects</p>
+
+    <ul class="contact__links">
+        <li><a href="https://camdentown.bandcamp.com/" target="_blank" rel="noopener">Bandcamp</a></li>
+        <li><a href="https://soundcloud.com/camden_town" target="_blank" rel="noopener">SoundCloud</a></li>
+        <li><a href="https://www.youtube.com/@CamdenTownnn/videos" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="https://www.instagram.com/camdentownnn/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://github.com/hellawelltalin/" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://camdentown.gumroad.com/" target="_blank" rel="noopener">Gumroad</a></li>
+        <li><a href="https://www.airgigs.com/user/talinhellawell" target="_blank" rel="noopener">AirGigs</a></li>
+    </ul>
+
     <p class="contact__footer">
-      Based in Cape Town, South Africa. 
+      Based in Cape Town, South Africa.
     </p>
   </div>
-  
+
   <!-- Floating email button -->
   <a href="mailto:hellawelltalin@gmail.com" class="floating__email__button" aria-label="Send Email">
     <svg viewBox="0 0 24 24">
@@ -374,6 +238,6 @@
     </svg>
   </a>
 </section>
-    <script src="script.js"></script>
+<script src="script.js"></script>
 </body>
 </html>

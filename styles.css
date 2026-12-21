@@ -993,3 +993,33 @@ button.cta-button {
 .contact__links a:hover {
     color: var(--text-primary);
 }
+
+/* Large pulsing Music / Engineering switch in the hero */
+.hero-content .hero-toggle {
+    width: fit-content;
+    margin: 0 auto 2rem;
+    padding: 4px;
+    border: 2px solid var(--accent-primary);
+    animation: toggle-pulse 1.8s ease-out infinite;
+}
+
+.hero-content .hero-toggle button {
+    padding: 0.7rem 1.4rem;
+    font-size: 1rem;
+    border-radius: 50px;
+}
+
+@keyframes toggle-pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(212, 167, 69, 0.8); transform: scale(1); }
+    40%  { transform: scale(1.05); }
+    70%  { box-shadow: 0 0 0 18px rgba(212, 167, 69, 0); transform: scale(1); }
+    100% { box-shadow: 0 0 0 0 rgba(212, 167, 69, 0); transform: scale(1); }
+}
+
+/* Still highlighted, but no movement, if the visitor has reduced motion on */
+@media (prefers-reduced-motion: reduce) {
+    .hero-content .hero-toggle {
+        animation: none;
+        box-shadow: 0 0 0 5px rgba(212, 167, 69, 0.35);
+    }
+}
